@@ -86,7 +86,7 @@ ${message}
 
         // 6. Call Gemini with proper structure
         const response = await gemini.models.generateContent({
-            model: "gemini-1.5-flash",
+            model: "gemini-flash-latest",
             contents: structuredHistory,
             config: {
                 systemInstruction: systemInstruction
