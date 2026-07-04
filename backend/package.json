@@ -1,0 +1,39 @@
+{
+  "name": "persona-project",
+  "version": "1.0.0",
+  "discription": "AI Persona Backend",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "gemini": "node services/testGemini.js",
+    "collection": "node services/createCollection.js",
+    "normalize": "node scripts/normalizeYoutube.js",
+    "normalize:en": "node scripts/normalizeYoutubeEnglish.js",
+    "normalize:x": "node scripts/normalizeX.js",
+    "chunk:hi": "node services/chunkService_hin.js",
+    "chunk:en": "node services/chunkService_eng.js",
+    "chunk:hx": "node services/chunkService_hitesh_tweet.js",
+    "chunk:py": "node services/chunkService_piyush_yt.js",
+    "chunk:ex": "node services/chunkService_piyush_tweet.js",
+    "ingest": "node services/ingestService.js",
+    "qdrant": "node services/qdrantService.js",
+    "search": "node services/testsearch.js",
+    "index": "node services/createPayloadIndex.js",
+    "chat": "node services/testChat.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@google/genai": "^2.10.0",
+    "@qdrant/js-client-rest": "^1.18.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "openai": "^6.45.0",
+    "uuid": "^14.0.1"
+  }
+}
