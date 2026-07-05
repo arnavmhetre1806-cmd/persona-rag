@@ -45,7 +45,7 @@ export function ChatInput({ onSend, isLoading, placeholder = 'Message...' }: Cha
   }, []);
 
   return (
-    <div className="border-t border-white/[0.06] px-4 py-4 md:px-6">
+    <div className="border-t border-white/[0.06] px-4 py-4 pb-[max(16px,env(safe-area-inset-bottom))] md:px-6">
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

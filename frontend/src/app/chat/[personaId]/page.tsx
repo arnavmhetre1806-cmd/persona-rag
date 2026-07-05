@@ -58,7 +58,7 @@ function ChatView({ persona }: { persona: ReturnType<typeof getPersonaBySlug> })
   const messages = activeConversation?.messages || [];
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#09090B]">
+    <div className="flex h-[100dvh] overflow-hidden bg-[#09090B]">
       {/* Desktop Sidebar */}
       {!isMobile && (
         <Sidebar
