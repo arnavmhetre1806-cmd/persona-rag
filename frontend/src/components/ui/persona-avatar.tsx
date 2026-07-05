@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 interface PersonaAvatarProps {
   name: string;
@@ -41,19 +42,35 @@ function getGradient(name: string): string {
   return gradients[initials] || 'bg-gradient-to-br from-zinc-600 to-zinc-800';
 }
 
+const avatarMap: Record<string, string> = {
+  HC: '/avatars/hitesh.png',
+  PG: '/avatars/piyush.png',
+};
+
 export function PersonaAvatar({ name, size = 'md', showOnline = false, className }: PersonaAvatarProps) {
   const initials = getInitials(name);
+  const avatarUrl = avatarMap[initials];
+  const [hasError, setHasError] = useState(false);
 
   return (
     <div className={cn('relative inline-flex', className)}>
       <div
         className={cn(
-          'flex items-center justify-center rounded-full font-medium text-white',
+          'flex items-center justify-center rounded-full font-medium text-white overflow-hidden',
           sizeMap[size],
-          getGradient(name)
+          avatarUrl && !hasError ? 'bg-zinc-900 border border-white/[0.08]' : getGradient(name)
         )}
       >
-        {initials}
+        {avatarUrl && !hasError ? (
+          <img
+            src={avatarUrl}
+            alt={name}
+            onError={() => setHasError(true)}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          initials
+        )}
       </div>
       {showOnline && (
         <span
